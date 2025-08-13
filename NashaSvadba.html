@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тюркэл & Расиля - Приглашение на свадьбу</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400&family=Dancing+Script:wght@700&family=Great+Vibes&family=Marck+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --rose: #E8C4C4;
+            --ivory: #FFFFF5;
+            --dark-text: #333;
+            --section-bg: rgba(255, 255, 255, 0.85);
+            --section-border: rgba(232, 196, 196, 0.7);
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--dark-text);
+            background: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 80px 20px;
+            position: relative;
+        }
+        
+        /* Анимированные элементы */
+        .floating-element {
+            position: fixed;
+            opacity: 0.7;
+            z-index: -1;
+            background-size: contain;
+            background-repeat: no-repeat;
+            animation: float 15s infinite ease-in-out;
+            pointer-events: none;
+            width: 40px;
+            height: 40px;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(10px, 10px) rotate(5deg); }
+            50% { transform: translate(-10px, 15px) rotate(-5deg); }
+            75% { transform: translate(5px, -5px) rotate(3deg); }
+        }
+        
+        /* Пригласительный блок */
+        .invitation-card {
+            background-color: var(--section-bg);
+            border-radius: 5px;
+            padding: 60px 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--section-border);
+            backdrop-filter: blur(5px);
+        }
+        
+        .photo-placeholder {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            margin: 0 auto 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 8px solid rgba(255,255,255,0.8);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+            background-color: rgba(255, 255, 255, 0.5);
+            font-style: italic;
+            color: #666;
+        }
+        
+        .names {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            color: var(--dark-text);
+            margin: 20px 0 10px;
+            line-height: 1.2;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+        
+        .date {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+            text-align: center;
+        }
+        
+        .invitation-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            text-align: justify;
+            text-align-last: center;
+        }
+        
+        /* Таймер */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .countdown-item {
+            text-align: center;
+            min-width: 80px;
+        }
+        
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        /* Блоки информации */
+        .info-section {
+            background-color: var(--section-bg);
+            border-radius: 5px;
+            padding: 40px 30px;
+            margin-bottom: 50px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border: 1px solid var(--section-border);
+            backdrop-filter: blur(5px);
+        }
+        
+        .section-title-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--dark-text);
+            letter-spacing: 2px;
+            margin: 0 15px;
+            text-align: center;
+        }
+        
+        .title-icon {
+            font-size: 2rem;
+            animation: pulse 2s infinite ease-in-out;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        .info-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            text-align: justify;
+            text-align-last: center;
+        }
+        
+        .program-item {
+            margin: 15px 0;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        
+        .program-time {
+            font-weight: bold;
+            color: var(--gold);
+        }
+        
+        .location {
+            font-weight: bold;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+        
+        /* Галерея */
+        .future-moments {
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px dashed var(--gold);
+            border-radius: 5px;
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .future-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--dark-text);
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .future-text::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="%23D4AF37" opacity="0.1" d="M50 30 Q30 10 10 30 Q-5 50 20 70 Q50 95 50 95 Q50 95 80 70 Q105 50 90 30 Q70 10 50 30 Z"/></svg>');
+            background-size: 60px 60px;
+            opacity: 0.3;
+            z-index: -1;
+        }
+        
+        /* Подтверждение */
+        .confirmation-text {
+            font-size: 1.2rem;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .confirmation-date {
+            font-weight: bold;
+            color: var(--gold);
+            font-size: 1.3rem;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        /* Карта */
+        .map-placeholder {
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px dashed var(--gold);
+            border-radius: 5px;
+            margin-top: 20px;
+            background-color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+            color: #666;
+        }
+        
+        /* Подвал */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: white;
+            font-size: 1.1rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .names { font-size: 3.5rem; }
+            .date { font-size: 2.2rem; }
+            .section-title { font-size: 2rem; }
+            .title-icon { font-size: 1.8rem; }
+            .photo-placeholder { 
+                width: 220px; 
+                height: 220px; 
+            }
+            .invitation-text, .info-text { font-size: 1rem; }
+            .countdown { gap: 10px; }
+            .countdown-item { min-width: 70px; }
+            .countdown-number { font-size: 2rem; }
+            .future-text { font-size: 1.5rem; }
+            .map-placeholder { height: 200px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Пригласительный блок -->
+        <div class="invitation-card">
+            <div class="photo-placeholder">
+                <!-- Здесь будет ваше фото -->
+                <!-- Для добавления фото замените этот div на: -->
+  <img src="https://i.postimg.cc/RFyZBMCC/In-Shot-20250813-221434259.jpg" alt="Тюркэл и Расиля" style="width:111%;height:110%;object-fit:cover;border-radius:50%;">
+            </div>
+            <h1 class="names">Тюркэл & Расиля</h1>
+            <div class="date">27 августа 2025</div>
+            
+            <!-- Таймер обратного отсчета -->
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">дней</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">часов</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">минут</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">секунд</div>
+                </div>
+            </div>
+            
+            <div class="invitation-text">
+                Дорогие друзья и родные! С огромной радостью приглашаем вас разделить с нами самый важный день в нашей жизни - день нашей свадьбы! Ваше присутствие сделает этот день по-настоящему особенным и незабываемым.
+            </div>
+        </div>
+        
+        <!-- Блок с информацией о месте и времени -->
+        <div class="info-section">
+            <div class="section-title-container">
+                <i class="title-icon fas fa-calendar-alt"></i>
+                <h2 class="section-title">Место и время</h2>
+                <i class="title-icon fas fa-clock"></i>
+            </div>
+            <div class="info-text">
+                <p>Мы будем ждать вас в банкетном зале "Altai Soft" по адресу: город Горно-Алтайск, улица Заречная, дом 69 в 17:00)</p>
+                <p class="location">Точное местоположение:</p>
+                
+                <!-- Плейсхолдер для карты -->
+                <div class="map-placeholder">
+                    <!-- Здесь будет карта или изображение с картой -->
+                    <!-- Для добавления изображения замените этот div на: -->
+                    <img src="https://i.postimg.cc/13kBfFWD/IMG-20250813-204532.jpg" alt="Местоположение" style="width:100%;height:100%;object-fit:cover;border-radius:5px;"> 
+                </div>
+            </div>
+        </div>
+        
+        <!-- Блок с программой -->
+        <div class="info-section">
+            <div class="section-title-container">
+                <i class="title-icon fas fa-list-ol"></i>
+                <h2 class="section-title">Программа</h2>
+                <i class="title-icon fas fa-glass-cheers"></i>
+            </div>
+            <div class="info-text">
+                <div class="program-item">
+                    <span class="program-time">16:30</span> - Сбор гостей (опоздавших будем дразнить)
+                </div>
+                <div class="program-item">
+                    <span class="program-time">17:00</span> - Начало банкета (голодных не отпускаем)
+                </div>
+                <div class="program-item">
+                    <span class="program-time">18:00, 19:00, 20:00...</span> - Танцы, игры, поздравления (стандартный набор для отличной вечеринки)
+                </div>
+                <div class="program-item">
+                    <span class="program-time">До утра</span> - Веселье продолжается (если хватит сил)
+                </div>
+                <div class="program-item" style="margin-top: 25px; font-style: italic;">
+                    В общем, всё как на обычной свадьбе, только с нами!
+                </div>
+            </div>
+        </div>
+        
+        <!-- Блок с дресс-кодом -->
+        <div class="info-section">
+            <div class="section-title-container">
+                <i class="title-icon fas fa-tshirt"></i>
+                <h2 class="section-title">Дресс-код</h2>
+                <i class="title-icon fas fa-shoe-prints"></i>
+            </div>
+            <div class="info-text">
+                <p>Для нас нет строгих ограничений в одежде. Мы хотим видеть вас такими, какие вы есть - в удобной и любимой одежде. Главное - ваше присутствие и хорошее настроение!</p>
+            </div>
+        </div>
+        
+        <!-- Галерея -->
+      <!-- Замените текущий блок "Наши моменты" на этот код -->
+<div class="info-section">
+    <div class="section-title-container">
+        <i class="title-icon fas fa-camera-retro"></i>
+        <h2 class="section-title">Наши моменты</h2>
+        <i class="title-icon fas fa-heart"></i>
+    </div>
+    
+    <div class="photo-frame">
+        <!-- Вставьте ваше изображение вместо placeholder -->
+ 
+        
+        <div class="frame-overlay">
+            <div class="calligraphy-text">
+                Здесь будут наши<br>
+                самые счастливые<br>
+                моменты вместе
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Стили для рамки и текста */
+    .photo-frame {
+        position: relative;
+        width: 100%;
+        max-width: 500px;
+        margin: 30px auto 0;
+        padding: 20px;
+        background: url('https://i.postimg.cc/1tr2PBrW/IMG-20250813-225903.png') no-repeat center center;
+        background-size: contain;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 400px;
+    }
+    
+    .framed-photo {
+        width: 75%;
+        height: auto;
+        max-height: 300px;
+        object-fit: cover;
+        border-radius: 5px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .frame-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+    }
+    
+    .calligraphy-text {
+        font-family: 'Dancing Script', 'Marck Script', cursive;
+        font-size: 2.2rem;
+        color: #5a4a42;
+        text-align: center;
+        line-height: 1.4;
+        text-shadow: 1px 1px 3px rgba(255,255,255,0.8);
+        padding: 20px;
+        margin-top: 50px;
+    }
+    
+    @media (max-width: 768px) {
+        .photo-frame {
+            min-height: 300px;
+        }
+        
+        .calligraphy-text {
+            font-size: 1.8rem;
+            margin-top: 30px;
+        }
+        
+        .framed-photo {
+            width: 85%;
+        }
+    }
+</style>
+        
+        <!-- Подтверждение участия -->
+        <div class="info-section">
+            <div class="section-title-container">
+                <i class="title-icon fas fa-envelope"></i>
+                <h2 class="section-title">Подтвердите участие</h2>
+                <i class="title-icon fas fa-check-circle"></i>
+            </div>
+            <div class="info-text">
+                <p>Пожалуйста, подтвердите ваше присутствие любым удобным для вас способом: по телефону, в соцсетях или телеграмме.</p>
+                <div class="confirmation-date">
+                    до 15 августа 2025 года
+                </div>
+                <div class="confirmation-text">
+                    Это очень поможет нам в организации праздника!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>С любовью, Тюркэл и Расиля</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-vk"></i></a>
+            <a href="#"><i class="fab fa-telegram"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // Создаем анимированные элементы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Создаем SVG для колец и сердечек
+            function createRingSVG() {
+                const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                svg.setAttribute("viewBox", "0 0 100 100");
+                svg.setAttribute("width", "100%");
+                svg.setAttribute("height", "100%");
+                
+                const circle1 = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                circle1.setAttribute("cx", "35");
+                circle1.setAttribute("cy", "50");
+                circle1.setAttribute("r", "20");
+                circle1.setAttribute("stroke", "#D4AF37");
+                circle1.setAttribute("stroke-width", "3");
+                circle1.setAttribute("fill", "none");
+                
+                const circle2 = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                circle2.setAttribute("cx", "65");
+                circle2.setAttribute("cy", "50");
+                circle2.setAttribute("r", "20");
+                circle2.setAttribute("stroke", "#D4AF37");
+                circle2.setAttribute("stroke-width", "3");
+                circle2.setAttribute("fill", "none");
+                
+                const diamond = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                diamond.setAttribute("d", "M50 30L60 40L50 50L40 40Z");
+                diamond.setAttribute("fill", "#D4AF37");
+                
+                svg.appendChild(circle1);
+                svg.appendChild(circle2);
+                svg.appendChild(diamond);
+                
+                return svg;
+            }
+            
+            function createHeartSVG() {
+                const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                svg.setAttribute("viewBox", "0 0 100 100");
+                svg.setAttribute("width", "100%");
+                svg.setAttribute("height", "100%");
+                
+                const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                path.setAttribute("d", "M50 30 Q30 10 10 30 Q-5 50 20 70 Q50 95 50 95 Q50 95 80 70 Q105 50 90 30 Q70 10 50 30 Z");
+                path.setAttribute("fill", "#E8C4C4");
+                
+                svg.appendChild(path);
+                return svg;
+            }
+            
+            // Создаем плавающие элементы
+            for (let i = 0; i < 15; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-element';
+                
+                const size = 30 + Math.random() * 40;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const delay = Math.random() * 10;
+                const duration = 10 + Math.random() * 20;
+                const rotation = Math.random() * 360;
+                
+                element.style.width = `${size}px`;
+                element.style.height = `${size}px`;
+                element.style.left = `${left}%`;
+                element.style.top = `${top}%`;
+                element.style.animationDelay = `${delay}s`;
+                element.style.animationDuration = `${duration}s`;
+                element.style.transform = `rotate(${rotation}deg)`;
+                
+                if (i % 2 === 0) {
+                    element.appendChild(createHeartSVG());
+                } else {
+                    element.appendChild(createRingSVG());
+                }
+                
+                document.body.appendChild(element);
+            }
+            
+            // Обратный отсчет
+            function updateCountdown() {
+                const weddingDate = new Date('August 27, 2025 17:00:00').getTime();
+                const now = new Date().getTime();
+                const distance = weddingDate - now;
+                
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            }
+            
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        });
+    </script>
+</body>
+<!-- Добавьте этот код перед закрывающим тегом </body> (перед </html>) -->
+<audio id="weddingMusic" loop autoplay>
+  <source src="https://cdn14.deliciousoranges.com/s3/get/music/20170902/Chris_Norman_-_Stumblin_In_47998643.mp3" type="audio/mpeg">
+  Ваш браузер не поддерживает аудио элемент.
+</audio>
+
+<script>
+  // Автовоспроизведение с разрешения пользователя
+  document.addEventListener('DOMContentLoaded', function() {
+    const audio = document.getElementById('weddingMusic');
+    
+    // Попытка воспроизведения при взаимодействии с сайтом
+    function playAudio() {
+      audio.volume = 0.3; // Установите громкость (0.1 - 1.0)
+      audio.play().catch(e => console.log("Автовоспроизведение заблокировано"));
+      
+      // Удаляем обработчик после первого клика
+      document.removeEventListener('click', playAudio);
+    }
+    
+    // Включаем музыку при первом клике по странице
+    document.addEventListener('click', playAudio);
+    
+    // Кнопка управления музыкой
+    const musicToggle = document.createElement('div');
+    musicToggle.innerHTML = '<i class="fas fa-music"></i>';
+    musicToggle.style.position = 'fixed';
+    musicToggle.style.bottom = '20px';
+    musicToggle.style.right = '20px';
+    musicToggle.style.backgroundColor = 'var(--gold)';
+    musicToggle.style.color = 'white';
+    musicToggle.style.width = '50px';
+    musicToggle.style.height = '50px';
+    musicToggle.style.borderRadius = '50%';
+    musicToggle.style.display = 'flex';
+    musicToggle.style.justifyContent = 'center';
+    musicToggle.style.alignItems = 'center';
+    musicToggle.style.cursor = 'pointer';
+    musicToggle.style.zIndex = '1000';
+    musicToggle.style.boxShadow = '0 2px 10px rgba(0,0,0,0.2)';
+    
+    musicToggle.addEventListener('click', function() {
+      if (audio.paused) {
+        audio.play();
+        this.innerHTML = '<i class="fas fa-music"></i>';
+      } else {
+        audio.pause();
+        this.innerHTML = '<i class="fas fa-volume-mute"></i>';
+      }
+    });
+    
+    document.body.appendChild(musicToggle);
+  });
+</script>
+</html>    ody>
+</html>>
